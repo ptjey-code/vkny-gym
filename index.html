@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VKNY PROJECT · 비키니짐 | 합정 1:1 프라이빗 PT 스튜디오</title>
 
-  <meta name="description" content="합정 1:1 프라이빗 PT 스튜디오 비키니짐(VKNY PROJECT). 2012년부터 건강운동관리사 정재철 대표가 직접 지도하는 3대 프로그램 — NIKKE 70일간의 다이어트, VENUS 근력·바디프로필, S-FIT 자세교정·재활. 적당히 먹고, 제대로 운동하자!" />
-  <meta name="keywords" content="합정 PT, 합정 퍼스널트레이닝, 비키니짐, VKNY PROJECT, 1:1 PT, 바디프로필, 자세교정, 재활운동, 다이어트" />
+  <meta name="description" content="합정 1:1 프라이빗 PT 스튜디오 비키니짐(VKNY PROJECT). 모티피지오(Moti Physio) 체형 분석부터 1:1 맞춤 트레이닝까지 — 2012년부터 건강운동관리사 정재철 대표가 직접 지도하는 3대 프로그램(NIKKE 70일간의 다이어트, VENUS 근력·바디프로필, S-FIT 자세교정·재활). Habits Make Us Healthy." />
+  <meta name="keywords" content="합정 PT, 합정 퍼스널트레이닝, 비키니짐, VKNY PROJECT, 1:1 PT, 모티피지오, 체형분석, 바디프로필, 자세교정, 재활운동, 다이어트" />
   <link rel="canonical" href="https://ptjey-code.github.io/vkny-gym/" />
 
   <meta property="og:type" content="website" />
@@ -15,12 +15,12 @@
   <meta property="og:title" content="비키니짐 · 합정 1:1 프라이빗 PT | 적당히 먹고, 제대로 운동하자!" />
   <meta property="og:description" content="2012년부터 합정에서 오직 1:1 퍼스널 트레이닝만. 건강운동관리사 정재철 대표가 다이어트·근력·바디프로필·자세교정·재활을 한 사람에게 맞춰 지도합니다." />
   <meta property="og:url" content="https://ptjey-code.github.io/vkny-gym/" />
-  <meta property="og:image" content="https://ptjey-code.github.io/vkny-gym/assets/hero-studio.png" />
-  <meta property="og:image:alt" content="비키니짐 합정 1:1 프라이빗 PT 스튜디오 내부" />
+  <meta property="og:image" content="https://ptjey-code.github.io/vkny-gym/assets/vkny-studio-real.jpg" />
+  <meta property="og:image:alt" content="비키니짐 합정 1:1 프라이빗 PT 스튜디오 실제 내부 — VKNY GYM 벽면" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="비키니짐 · 합정 1:1 프라이빗 PT" />
   <meta name="twitter:description" content="2012년부터 합정에서 이어온 1:1 프라이빗 PT. 건강운동관리사 정재철 대표가 직접 지도합니다." />
-  <meta name="twitter:image" content="https://ptjey-code.github.io/vkny-gym/assets/hero-studio.png" />
+  <meta name="twitter:image" content="https://ptjey-code.github.io/vkny-gym/assets/vkny-studio-real.jpg" />
   <meta name="theme-color" content="#faf8f5" />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
@@ -197,6 +197,7 @@
     .programs-media { position: sticky; top: 96px; }
     .programs-media figure { border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-md); }
     .programs-media img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; }
+    .programs-media img.sq { aspect-ratio: 1 / 1; object-fit: contain; background: var(--surface-alt); }
     .programs-media figcaption {
       margin-top: 14px; font-size: 0.82rem; color: var(--muted); line-height: 1.7;
     }
@@ -341,8 +342,48 @@
     .foot .f-brand { font-weight: 800; letter-spacing: 0.14em; font-size: 0.9rem; }
     .foot .f-brand i { font-style: normal; color: var(--accent); }
     .foot p { color: var(--muted); font-size: 0.82rem; line-height: 1.8; }
-    .foot .f-links { display: flex; gap: 18px; font-size: 0.82rem; color: var(--muted); }
+    .foot .f-links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 0.82rem; color: var(--muted); }
     .foot .f-links a:hover { color: var(--accent-deep); }
+
+    /* hero photo tag */
+    .photo-tag {
+      position: absolute; right: 18px; top: 18px;
+      background: rgba(24, 26, 31, 0.7); color: #fff;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      border-radius: 999px; padding: 8px 15px;
+      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.18em;
+    }
+
+    /* body analysis flow */
+    .flow { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .flow li {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 26px; box-shadow: var(--shadow-sm);
+    }
+    .flow li::before {
+      content: attr(data-step); font-family: var(--serif);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; color: var(--accent-deep);
+    }
+    .flow b { display: block; margin: 10px 0 7px; font-size: 1.02rem; font-weight: 700; letter-spacing: -0.015em; }
+    .flow p { color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
+    .analysis-note {
+      margin-top: 26px; display: flex; flex-wrap: wrap; gap: 6px 24px;
+      font-size: 0.83rem; color: var(--muted);
+    }
+
+    /* channels */
+    .channel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .channel {
+      position: relative; display: flex; flex-direction: column; gap: 6px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 24px 26px; box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .channel:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(184, 138, 68, 0.45); }
+    .channel .ch-k { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; color: var(--accent-deep); }
+    .channel b { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; padding-right: 22px; }
+    .channel .ch-d { color: var(--muted); font-size: 0.86rem; line-height: 1.7; }
+    .channel .ch-a { position: absolute; top: 22px; right: 24px; color: var(--accent-deep); font-size: 0.9rem; }
 
     /* reveal */
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -362,6 +403,8 @@
       .programs-media { position: static; }
       .split, .coach-grid, .location-grid { grid-template-columns: 1fr; gap: 32px; }
       .split.reverse .split-media { order: 0; }
+      .flow { grid-template-columns: 1fr; }
+      .channel-grid { grid-template-columns: repeat(2, 1fr); }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .stat:nth-child(2) { border-right: none; }
       .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
@@ -380,6 +423,7 @@
       .info-row { flex-direction: column; gap: 4px; }
       .info-row .v { text-align: left; }
       .cta-banner { padding: 48px 22px; border-radius: 22px; }
+      .channel-grid { grid-template-columns: 1fr; }
       .foot { flex-direction: column; align-items: flex-start; }
     }
   </style>
@@ -393,6 +437,7 @@
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#programs">프로그램</a>
+        <a href="#analysis">체형 분석</a>
         <a href="#coaching">1:1 코칭</a>
         <a href="#history">코치 &amp; 발자취</a>
         <a href="#location">운영·오시는 길</a>
@@ -410,7 +455,8 @@
           <h1>적당히 먹고,<br /><em>제대로 운동하자!</em></h1>
           <p class="hero-lead">
             합정에서 14년, 오직 <strong>1:1 프라이빗 PT</strong>만 해온 비키니짐(VKNY PROJECT).
-            건강운동관리사 <strong>정재철</strong> 대표가 체중 감량부터 근력·바디프로필, 자세교정·재활까지
+            <strong>모티피지오(Moti Physio) 체형 분석</strong>으로 몸의 정렬을 수치로 확인한 뒤,
+            체중 감량부터 근력·바디프로필, 자세교정·재활까지 건강운동관리사 <strong>정재철</strong> 대표가
             한 사람의 몸에 맞춰 직접 지도합니다.
           </p>
           <div class="hero-actions">
@@ -423,8 +469,9 @@
           </div>
         </div>
         <div class="hero-visual">
-          <img src="assets/hero-studio.png" width="1200" height="1200"
-               alt="자연광이 들어오는 비키니짐 합정 1:1 프라이빗 PT 스튜디오 내부" />
+          <img src="assets/vkny-studio-real.jpg" width="1920" height="1440"
+               alt="비키니짐 합정 스튜디오 실제 내부 — VKNY GYM 벽면과 'HABITS MAKE US HEALTHY' 그래피티, 체형 분석 모니터와 운동 장비" />
+          <span class="photo-tag">HABITS MAKE US HEALTHY</span>
           <div class="hero-badge">
             <b>1:1 PRIVATE</b>
             <span>예약제 · 한 타임 한 사람</span>
@@ -462,10 +509,10 @@
             </div>
             <div class="programs-media">
               <figure>
-                <img src="assets/posture-care.png" width="1200" height="960" loading="lazy" decoding="async"
-                     alt="매트 위에서 자세 정렬과 스트레칭을 지도하는 1:1 자세교정 수업" />
+                <img class="sq" src="assets/moti-physio-real.jpg" width="1440" height="1440" loading="lazy" decoding="async"
+                     alt="모티피지오(Moti Physio) 체형 분석 — 비키니짐 회원의 측면 정렬 Before(2026-02-19)·After(2026-03-24) 비교 화면" />
               </figure>
-              <figcaption><b>S-FIT 자세·재활 케어.</b> 굳은 관절과 흐트러진 정렬을 먼저 정리하고, 그 위에 힘을 쌓습니다.</figcaption>
+              <figcaption><b>모티피지오(Moti Physio) 체형 분석.</b> 실제 수업 회원의 측면 정렬 변화(2026.02.19 → 2026.03.24)를 같은 방식으로 측정해 비교한 기록입니다. 굳은 관절과 흐트러진 정렬을 먼저 정리하고, 그 위에 힘을 쌓습니다.</figcaption>
             </div>
           </div>
 
@@ -486,9 +533,40 @@
               <span class="badge">S-FIT · 자세교정 · 재활</span>
               <h3>자세 교정 &amp; 기능성 트레이닝</h3>
               <p>굽은 등, 거북목, 골반 불균형과 어깨·허리 통증 케어 중심의 수업.
+                 모티피지오 체형 분석으로 정렬을 먼저 확인한 뒤 수업을 구성하고,
                  일상 컨디션과 운동 수행 능력을 함께 끌어올립니다.</p>
             </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOTI PHYSIO BODY ANALYSIS -->
+    <section id="analysis" style="background: var(--surface-alt);">
+      <div class="container">
+        <div class="sec-head">
+          <div class="tag">BODY ANALYSIS · MOTI PHYSIO</div>
+          <h2>모티피지오(Moti Physio) 체형 분석부터<br />1:1 맞춤 트레이닝까지</h2>
+          <p>굽은 등이나 골반 불균형은 눈으로 판단하기 어렵습니다. 모티피지오로 몸의 정렬을 수치로 확인하고,
+             그 결과에 맞춰 1:1 트레이닝을 짠 뒤 다시 측정해 변화를 확인합니다.</p>
+        </div>
+        <ol class="flow">
+          <li data-step="STEP 01">
+            <b>체형 분석</b>
+            <p>측면·전면 정렬을 세워 흉추 후만, 골반 경사, 요추 전만 같은 항목을 각도로 측정합니다.</p>
+          </li>
+          <li data-step="STEP 02">
+            <b>맞춤 트레이닝 설계</b>
+            <p>분석 결과에서 먼저 풀어야 할 곳을 정하고, 그 사람의 목표에 맞춰 1:1 운동을 구성합니다.</p>
+          </li>
+          <li data-step="STEP 03">
+            <b>재측정으로 확인</b>
+            <p>일정 기간 수업을 진행한 뒤 같은 방식으로 다시 측정해, 변화를 느낌이 아니라 숫자로 확인합니다.</p>
+          </li>
+        </ol>
+        <div class="analysis-note">
+          <span>· 1회 체험 수업에서 체형 분석과 수업 방식을 함께 확인하실 수 있습니다.</span>
+          <span>· 문의 02-332-3916</span>
         </div>
       </div>
     </section>
@@ -569,6 +647,55 @@
       </div>
     </section>
 
+    <!-- CHANNELS -->
+    <section id="channels" style="background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="container">
+        <div class="sec-head">
+          <div class="tag">CHANNELS</div>
+          <h2>비키니짐의 기록은<br />여기서 이어집니다</h2>
+          <p>센터 사진과 수업 현장, 운동 영상, 2,700편이 넘는 운동·다이어트 칼럼까지.</p>
+        </div>
+        <div class="channel-grid">
+          <a class="channel" href="https://www.instagram.com/project_vkny/" target="_blank" rel="noopener">
+            <span class="ch-k">INSTAGRAM</span>
+            <b>@project_vkny</b>
+            <span class="ch-d">센터 사진과 수업 현장, 체형 분석 기록</span>
+            <span class="ch-a">↗</span>
+          </a>
+          <a class="channel" href="https://youtube.com/@vknygym" target="_blank" rel="noopener">
+            <span class="ch-k">YOUTUBE</span>
+            <b>정선생의 브크느와</b>
+            <span class="ch-d">운동 방법과 수업 영상</span>
+            <span class="ch-a">↗</span>
+          </a>
+          <a class="channel" href="https://m.blog.naver.com/ptjey" target="_blank" rel="noopener">
+            <span class="ch-k">NAVER BLOG</span>
+            <b>브크느와 블로그</b>
+            <span class="ch-d">운동·다이어트 이야기</span>
+            <span class="ch-a">↗</span>
+          </a>
+          <a class="channel" href="https://m.facebook.com/projectVKNY" target="_blank" rel="noopener">
+            <span class="ch-k">FACEBOOK</span>
+            <b>비키니짐 페이스북</b>
+            <span class="ch-d">센터 소식과 회원 기록</span>
+            <span class="ch-a">↗</span>
+          </a>
+          <a class="channel" href="https://pt-jey.tistory.com/" target="_blank" rel="noopener">
+            <span class="ch-k">TISTORY</span>
+            <b>티스토리 운동 칼럼</b>
+            <span class="ch-d">2,700편 넘는 운동·식단 칼럼</span>
+            <span class="ch-a">↗</span>
+          </a>
+          <a class="channel" href="https://story.kakao.com/ch/ptjey" target="_blank" rel="noopener">
+            <span class="ch-k">KAKAO STORY</span>
+            <b>카카오스토리 '비키니를 입자'</b>
+            <span class="ch-d">'70일간의 다이어트' 기록</span>
+            <span class="ch-a">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- HOURS & LOCATION -->
     <section id="location" style="background: var(--surface-alt);">
       <div class="container">
@@ -633,9 +760,14 @@
     <div class="container foot">
       <div>
         <div class="f-brand" style="margin-bottom:8px;">VKNY <i>PROJECT</i></div>
+        <p style="letter-spacing:0.14em;font-size:0.68rem;color:var(--accent-deep);font-weight:700;margin-bottom:6px;">HABITS MAKE US HEALTHY</p>
         <p>© VKNY PROJECT (비키니짐) · 대표 정재철<br />서울 마포구 양화로7안길 12 B1 · 02-332-3916</p>
       </div>
       <div class="f-links">
+        <a href="https://www.instagram.com/project_vkny/" target="_blank" rel="noopener">인스타그램</a>
+        <a href="https://youtube.com/@vknygym" target="_blank" rel="noopener">유튜브</a>
+        <a href="https://m.blog.naver.com/ptjey" target="_blank" rel="noopener">블로그</a>
+        <a href="https://m.facebook.com/projectVKNY" target="_blank" rel="noopener">페이스북</a>
         <a href="https://pt-jey.tistory.com/" target="_blank" rel="noopener">티스토리</a>
         <a href="https://story.kakao.com/ch/ptjey" target="_blank" rel="noopener">카카오스토리</a>
         <a href="https://naver.me/G99toCps" target="_blank" rel="noopener">네이버 지도</a>

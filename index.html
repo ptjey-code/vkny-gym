@@ -54,6 +54,8 @@
       color: var(--ink);
       line-height: 1.7;
       letter-spacing: -0.005em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -244,7 +246,7 @@
     .points span { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
 
     /* coach */
-    .coach-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: start; }
+    .coach-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: stretch; }
     .coach-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
       padding: 36px; box-shadow: var(--shadow-sm); display: grid; gap: 20px;
@@ -266,7 +268,7 @@
     }
     .pill-link:hover { border-color: var(--accent); color: var(--accent-deep); background: var(--accent-soft); }
 
-    .timeline { list-style: none; display: grid; gap: 0; }
+    .timeline { list-style: none; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
     .timeline li {
       display: grid; grid-template-columns: 92px 1fr; gap: 16px;
       padding: 18px 0; border-bottom: 1px solid var(--line);
@@ -602,8 +604,8 @@
           <a class="map-card" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C7%EC%95%88%EA%B8%B8%2012" target="_blank" rel="noopener">
             <div>
               <span class="tag">KAKAO MAP</span>
-              <h3>합정역에서<br />걸어서 5분</h3>
-              <p>양화로7안길 12, 지하 1층. 지하철 2·6호선 합정역에서 도보로 오실 수 있습니다.</p>
+              <h3>합정역 인근,<br />양화로7안길</h3>
+              <p>서울 마포구 양화로7안길 12, 지하 1층. 지하철 2·6호선 합정역에서 가까운 위치입니다.</p>
             </div>
             <span class="map-link">카카오맵에서 길 찾기 ↗</span>
           </a>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VKNY PROJECT · 비키니짐 | 합정 1:1 프라이빗 PT 스튜디오</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #151922;
+      --surface-2: #1c212d;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #d4af7a;
+      --accent-dark: #b99056;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(13, 15, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-weight: 800; letter-spacing: 0.05em; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent); color: #111; font-weight: 700;
+      padding: 8px 16px; border-radius: 999px; font-size: 0.85rem;
+    }
+
+    .hero {
+      padding: 88px 0 74px;
+      background: radial-gradient(circle at 78% 18%, rgba(212, 175, 122, 0.16), transparent 55%);
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--accent); margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800; line-height: 1.22; letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      max-width: 600px; color: var(--muted); font-size: 1.04rem; margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      background: var(--accent); color: #111; font-weight: 700;
+      padding: 14px 26px; border-radius: 10px; font-size: 0.96rem;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost {
+      border: 1px solid var(--border); background: var(--surface);
+      padding: 14px 24px; border-radius: 10px; font-size: 0.96rem; font-weight: 600;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-size: 1.45rem; color: var(--accent); }
+    .stat span { font-size: 0.86rem; color: var(--muted); }
+
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 36px; }
+    .sec-head .tag { font-size: 0.78rem; color: var(--accent); font-weight: 700; letter-spacing: 0.1em; }
+    .sec-head h2 { font-size: 1.85rem; font-weight: 800; margin-top: 6px; letter-spacing: -0.01em; }
+    .sec-head p { color: var(--muted); margin-top: 8px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px;
+    }
+    .card .badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      color: var(--accent); background: rgba(212, 175, 122, 0.12);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+
+    .coach-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 30px;
+      display: grid; gap: 18px;
+    }
+    .coach-quote {
+      font-size: 1.15rem; font-weight: 700; color: var(--accent);
+      border-left: 3px solid var(--accent); padding-left: 14px;
+    }
+    .timeline { list-style: none; display: grid; gap: 12px; }
+    .timeline li {
+      display: flex; gap: 14px; align-items: baseline;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .timeline li:last-child { border-bottom: none; padding-bottom: 0; }
+    .timeline .yr { color: var(--accent); font-weight: 700; min-width: 72px; font-size: 0.9rem; }
+    .timeline .desc { color: var(--text); font-size: 0.94rem; }
+
+    .archive-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .pill-link {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 9px 15px; border-radius: 999px; font-size: 0.86rem; color: var(--text);
+    }
+    .pill-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    .info-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; display: grid; gap: 16px;
+    }
+    .info-row {
+      display: flex; justify-content: space-between; gap: 16px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row .k { color: var(--muted); font-size: 0.9rem; min-width: 90px; }
+    .info-row .v { font-weight: 600; text-align: right; font-size: 0.95rem; }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #1b1f27, #15181e);
+      border: 1px solid rgba(212, 175, 122, 0.35);
+      border-radius: 20px; padding: 40px 28px; text-align: center;
+    }
+    .cta-banner h2 { font-size: 1.7rem; margin-bottom: 10px; }
+    .cta-banner p { color: var(--muted); margin-bottom: 24px; }
+
+    footer { padding: 36px 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .info-row { flex-direction: column; gap: 4px; }
+      .info-row .v { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">VKNY <span>PROJECT</span></div>
+      <nav class="nav-links">
+        <a href="#programs">프로그램</a>
+        <a href="#history">코치 & 발자취</a>
+        <a href="#location">운영·오시는 길</a>
+      </nav>
+      <a class="nav-cta" href="#contact">1회 체험 문의</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">SINCE 2012.07 · HAPJEONG 1:1 PRIVATE STUDIO</span>
+        <h1>적당히 먹고, 제대로 운동하는<br />합정 1:1 프라이빗 PT</h1>
+        <p>비키니짐(VKNY PROJECT)은 2012년부터 합정에서 오직 1:1 퍼스널 트레이닝만을 이어온 스튜디오입니다. 건강운동관리사 정재철 대표가 체중 감량부터 체형 교정, 재활, 바디프로필까지 한 사람에게만 맞춰 지도합니다.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#contact">1회 체험 수업 예약하기</a>
+          <a class="btn-ghost" href="#programs">3대 프로그램 보기</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>2012~</strong><span>14년째 합정 1:1 PT 운영</span></div>
+          <div class="stat"><strong>100% 1:1</strong><span>예약제 프라이빗 레슨 전용</span></div>
+          <div class="stat"><strong>2,700+</strong><span>직접 집필한 운동·식단 칼럼</span></div>
+          <div class="stat"><strong>건강운동관리사</strong><span>국가공인 전문 자격 보유</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="container">
+        <div class="sec-head">
+          <div class="tag">PROGRAMS</div>
+          <h2>목적에 맞춘 3대 시그니처 프로그램</h2>
+          <p>기초 체력부터 바디프로필, 통증·자세 케어까지 회원님 목표에 맞춰 설계합니다.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge">NIKKE · 체중 감량</span>
+            <h3>70일간의 다이어트</h3>
+            <p>무리한 단식 대신 기초대사량과 근력을 지키며 체지방을 줄이는 프로그램. 일상 식단 피드백과 주간 운동 루틴을 함께 잡습니다.</p>
+          </div>
+          <div class="card">
+            <span class="badge">VENUS · 바디라인</span>
+            <h3>근력 강화 & 바디프로필</h3>
+            <p>탄탄한 라인과 균형 잡힌 근육량을 만드는 집중 트레이닝. 바디프로필 촬영 일정에 맞춰 단계별로 컨디션을 끌어올립니다.</p>
+          </div>
+          <div class="card">
+            <span class="badge">S-FIT · 체형 교정·재활</span>
+            <h3>자세 교정 & 기능성 트레이닝</h3>
+            <p>굽은 등·거북목·골반 불균형과 어깨·허리 통증 케어 중심 수업. 일상 컨디션과 운동 수행 능력을 함께 끌어올립니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="history">
+      <div class="container">
+        <div class="sec-head">
+          <div class="tag">COACH & HISTORY</div>
+          <h2>정재철 대표 · 비키니짐의 발자취</h2>
+          <p>유행 따라 생겼다가 사라지는 센터가 아니라, 10년 넘게 합정을 지켜온 1:1 스튜디오입니다.</p>
+        </div>
+        <div class="grid-2">
+          <div class="coach-card">
+            <div class="coach-quote">"적당히 먹고 제대로 운동하자!"</div>
+            <p style="color: var(--muted); font-size: 0.94rem;">
+              국가공인 건강운동관리사 자격을 바탕으로 재활·체형교정부터 다이어트·스포츠 퍼포먼스까지 직접 지도합니다. 등록 전 <strong>1회 체험 수업(Trial Session)</strong>으로 공간과 수업 방식을 먼저 경험해 보실 수 있습니다.
+            </p>
+            <div>
+              <div style="font-size: 0.85rem; color: var(--muted); margin-bottom: 8px;">운영해 온 운동·다이어트 기록</div>
+              <div class="archive-links">
+                <a class="pill-link" href="https://pt-jey.tistory.com/" target="_blank" rel="noopener">티스토리 운동 칼럼 (2,700+)</a>
+                <a class="pill-link" href="https://story.kakao.com/ch/ptjey" target="_blank" rel="noopener">카카오스토리 채널 '비키니를 입자'</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="coach-card">
+            <ul class="timeline">
+              <li><span class="yr">2012.07</span><span class="desc">합정 비키니짐(VKNY GYM) 1:1 PT 스튜디오 설립</span></li>
+              <li><span class="yr">2012.07</span><span class="desc">네이버 카페 '비키니를 입자 [70일간의 다이어트]' 개설</span></li>
+              <li><span class="yr">현재</span><span class="desc">합정 본점 1:1 프라이빗 PT · 체형교정 · 바디프로필 집중 운영</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="container">
+        <div class="sec-head">
+          <div class="tag">HOURS & LOCATION</div>
+          <h2>운영 시간 및 오시는 길</h2>
+        </div>
+        <div class="info-box">
+          <div class="info-row">
+            <span class="k">위치</span>
+            <span class="v">서울 마포구 양화로7안길 12, 지하 1층 (서교동 391-6 · 합정역 인근)</span>
+          </div>
+          <div class="info-row">
+            <span class="k">평일</span>
+            <span class="v">07:00 – 23:00 (1:1 예약제)</span>
+          </div>
+          <div class="info-row">
+            <span class="k">토요일</span>
+            <span class="v">07:00 – 18:00 (단축 운영)</span>
+          </div>
+          <div class="info-row">
+            <span class="k">휴무</span>
+            <span class="v">매주 일요일</span>
+          </div>
+          <div class="info-row">
+            <span class="k">문의 전화</span>
+            <span class="v"><a href="tel:02-332-3916">02-332-3916</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>1회 체험 수업 · 상담 예약</h2>
+          <p>등록 전에 먼저 1회 체험 수업으로 공간과 수업 스타일을 직접 확인해 보세요.</p>
+          <div class="hero-actions" style="justify-content: center;">
+            <a class="btn-primary" href="tel:02-332-3916">전화 문의 (02-332-3916)</a>
+            <a class="btn-ghost" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C7%EC%95%88%EA%B8%B8%2012" target="_blank" rel="noopener">카카오맵 위치 보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © VKNY PROJECT (비키니짐) · 대표 정재철 · 서울 마포구 양화로7안길 12 B1
+    </div>
+  </footer>
+</body>
+</html>
